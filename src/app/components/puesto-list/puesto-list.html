@@ -1,0 +1,21 @@
+<p>puesto-list works!</p>
+<h3>Inventario de Puestos del Mercado</h3>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Número</th>
+      <th>Pabellón</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of puestos">
+      <td>{{ p.idPuesto }}</td>
+      <td>{{ p.numero }}</td>
+      <td>{{ p.pabellon }}</td>
+      <td>{{ p.estado }}</td>
+    </tr>
+  </tbody>
+</table>

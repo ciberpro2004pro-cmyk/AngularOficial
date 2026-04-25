@@ -1,0 +1,56 @@
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="user-profile">
+      <div class="avatar"></div>
+      <span>Administrador</span>
+    </div>
+
+    <nav class="menu-links">
+      <button routerLink="socios" routerLinkActive="active-link">
+        👥 Gestión de Socios
+      </button>
+      
+      <button routerLink="puestos" routerLinkActive="active-link">
+        🏪 Inventario de Puestos
+      </button>
+
+      <button (click)="irA('/transferencias')">
+        💸 Traspasos y Pagos
+      </button>
+
+      <button (click)="irA('/reportes')">
+        📊 Reportes del Mes
+      </button>
+
+      <hr>
+      <button class="btn-logout" (click)="salir()">
+        🚪 Cerrar Sesión
+      </button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="top-bar">
+      <h2>Panel de Control - Asociación de Mercado</h2>
+    </header>
+
+    <div class="quick-stats">
+      <div class="stat-card">
+        <h4>Socios Activos</h4>
+        <p class="number">{{ sociosActivos }}</p>
+      </div>
+      <div class="stat-card">
+        <h4>Puestos Libres</h4>
+        <p class="number">{{ puestosLibres }}</p>
+      </div>
+      <div class="stat-card">
+        <h4>Cobros Pendientes</h4>
+        <p class="number" style="color: #e74c3c;">S/ {{ totalDeuda }}</p>
+      </div>
+    </div>
+
+    <div class="view-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
